@@ -13,16 +13,14 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-// CORS FIX
 app.use(
   cors({
     origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:5175"],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
-  })
-);
+  }));
 
-// Debug: Log incoming requests
 app.use((req, res, next) => {
   console.log("Incoming Request:", req.method, req.url);
   next();

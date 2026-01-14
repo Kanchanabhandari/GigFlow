@@ -17,7 +17,12 @@ export default function CreateJob() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await api.post("/jobs/create", form);
+      await api.post("/jobs/create", form, 
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`
+          }
+        });
       alert("Job Posted Successfully!");
       navigate("/dashboard");
     } catch (err) {

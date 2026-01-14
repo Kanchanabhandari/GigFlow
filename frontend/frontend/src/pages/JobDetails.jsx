@@ -74,7 +74,7 @@ export default function JobDetails() {
 
   const hireBid = async (bidId) => {
     try {
-      await api.patch(`/bids/${bidId}/hire`, {}, {
+      await api.patch(`/bids/hire/${bidId}`, {}, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
       });
 
@@ -94,6 +94,7 @@ export default function JobDetails() {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
       });
 
+      alert("Bid rejected");
       fetchBids();
     } catch (error) {
       alert("Failed to reject bid");
